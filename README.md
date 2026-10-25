@@ -9,7 +9,7 @@ Portfolio HTML/CSS/JS prêt à modifier.
    - project-indiewave.jpg
    - project-accor.jpg
    - project-xbox.jpg
-   - cv-angel-bel-hadj.pdf (ton CV, pour le bouton "Télécharger mon CV" du hero)
+   - CV_Angel_Bel_Hadj.pdf (ton CV, pour le bouton "Télécharger mon CV" du hero)
 
 2. Remplacer les liens dans `index.html`
    - Email : `ton-email@example.com`
