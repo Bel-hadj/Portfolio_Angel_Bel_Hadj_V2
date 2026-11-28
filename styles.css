@@ -3298,8 +3298,29 @@ a.ranch-pair-caption:hover {
     margin: 0 auto 8px;
   }
 
+  /* Rapproche la carte stats de la carte photo au-dessus : le -30px de
+     margin-top desktop (pensé pour chevaucher légèrement le hero 2 colonnes)
+     n'a plus lieu d'être une fois le hero empilé sur 1 colonne. */
+  .stats-strip {
+    margin-top: 14px;
+  }
+
   .stats-strip-inner {
     flex-direction: column;
+  }
+
+  /* Cause réelle de l'espace vide (pas seulement le padding) : la règle
+     desktop ".stat-item { flex: 1 1 200px }" définit une base de 200px sur
+     l'axe principal du flex. Sur desktop cet axe est horizontal (ligne) :
+     200px est une largeur raisonnable. Mais .stats-strip-inner passe en
+     flex-direction: column ci-dessus pour l'empilement mobile — le même
+     "200px" devient alors une base de HAUTEUR, forçant chaque ligne à au
+     moins 200px de haut quel que soit son contenu réel (~80px). D'où les
+     ~400px de vide pur en plus des 3 lignes. Remplacé par "flex: 0 1 auto"
+     pour que la hauteur suive uniquement le contenu. */
+  .stats-strip .stat-item {
+    flex: 0 1 auto;
+    padding: 18px 24px;
   }
 
   .stats-strip .stat-item:not(:last-child) {
@@ -3448,11 +3469,18 @@ a.ranch-pair-caption:hover {
        tranchait avec le dégradé (visible comme une "démarcation" au niveau
        de la poitrine/veste). Le dégradé assure seul la transition. */
     border-top: none;
+    /* La "démarcation" signalée est en réalité une vraie couture de fond de
+       studio présente dans la photo originale (vérifié par échantillonnage
+       des pixels de assets/moi.jpg, ~90% de la hauteur de l'image) — pas un
+       artefact CSS. Impossible à "supprimer" sans toucher au fichier photo
+       (interdit) ni au cadrage du visage (à conserver). Le dégradé monte
+       donc en opacité plus tôt (0.9 dès 40% au lieu de 55%) pour masquer
+       suffisamment cette zone tout en restant progressif et sans ligne nette. */
     background: linear-gradient(
       to bottom,
       rgba(6, 8, 15, 0) 0%,
-      rgba(6, 8, 15, 0.25) 20%,
-      rgba(6, 8, 15, 0.75) 55%,
+      rgba(6, 8, 15, 0.5) 15%,
+      rgba(6, 8, 15, 0.9) 40%,
       rgba(6, 8, 15, 0.97) 100%
     );
   }
