@@ -3436,8 +3436,20 @@ a.ranch-pair-caption:hover {
     min-height: 380px;
   }
 
+  /* Sur mobile, le bandeau remontait trop haut (70px de padding en haut) et
+     masquait le bas du visage/menton. Padding réduit pour dégager le
+     visage/cou, et dégradé progressif (plutôt qu'un aplat quasi opaque dès
+     le bord du bandeau) pour une transition plus douce avec la photo —
+     texte toujours lisible car la zone du texte reste proche de l'opacité
+     d'origine. */
   .photo-overlay {
-    padding: 70px 18px 18px;
+    padding: 26px 18px 16px;
+    background: linear-gradient(
+      to bottom,
+      rgba(6, 8, 15, 0) 0%,
+      rgba(6, 8, 15, 0.8) 45%,
+      rgba(6, 8, 15, 0.97) 100%
+    );
   }
 
   .detail-hero + .detail-hero {
