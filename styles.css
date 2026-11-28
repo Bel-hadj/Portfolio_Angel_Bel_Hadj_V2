@@ -3444,12 +3444,23 @@ a.ranch-pair-caption:hover {
      d'origine. */
   .photo-overlay {
     padding: 26px 18px 16px;
+    /* border-top supprimée sur mobile : elle créait une ligne nette qui
+       tranchait avec le dégradé (visible comme une "démarcation" au niveau
+       de la poitrine/veste). Le dégradé assure seul la transition. */
+    border-top: none;
     background: linear-gradient(
       to bottom,
       rgba(6, 8, 15, 0) 0%,
-      rgba(6, 8, 15, 0.8) 45%,
+      rgba(6, 8, 15, 0.25) 20%,
+      rgba(6, 8, 15, 0.75) 55%,
       rgba(6, 8, 15, 0.97) 100%
     );
+  }
+
+  /* Bordure lumineuse (dégradé bleu/violet, via le padding de .hero-card)
+     légèrement affinée sur mobile : 3px → 2px. */
+  .hero-card {
+    padding: 2px;
   }
 
   .detail-hero + .detail-hero {
@@ -3966,6 +3977,18 @@ a.ranch-pair-caption:hover {
   }
 
   .photoshop-detail .club-hero-mosaic .mosaic-main {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* Cause réelle du bug mobile : la règle mobile générique de Club
+     Entrepreneurs (.club-hero-mosaic .mosaic-tile:not(.mosaic-main) {
+     grid-row: 2 }, ligne ~1975) force les 3 autres tuiles sur une même
+     ligne explicite, sans règle qui la neutralise ici. Résultat en 2×2 :
+     une case vide (fond de la grille visible) + une tuile repoussée sur
+     une ligne orpheline. Remise à "auto" pour laisser le placement naturel
+     de la grille 2×2 (Arcane, EMLV, e-mail) fonctionner. */
+  .photoshop-detail .club-hero-mosaic .mosaic-tile:not(.mosaic-main) {
     grid-column: auto;
     grid-row: auto;
   }
