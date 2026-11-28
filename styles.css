@@ -3587,6 +3587,387 @@ a.ranch-pair-caption:hover {
   }
 }
 
+/* Affiche Arcane et couverture de magazine : visuels verticaux qui doivent
+   rester entiers (pas de recadrage comme le cover par défaut de cette page)
+   pour ne couper ni le titre, ni les éléments éditoriaux. La hauteur suit le
+   contenu (plafonnée, agrandie par rapport à la version initiale) plutôt que
+   d'imposer une boîte fixe. */
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-full-frame button {
+  height: auto;
+  max-height: 820px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-full-frame img {
+  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-height: 820px;
+  max-width: 100%;
+}
+
+/* Maquette e-mail Nike : carte normale de la grille 2×2 (plus de pleine
+   largeur). Le visuel remplit la largeur de la carte, hauteur libre et non
+   plafonnée pour rester entièrement lisible sans recadrage. */
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-email-frame button {
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-email-frame img {
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* Galerie EMLV (post carré, story verticale, bannière horizontale) :
+   disposition 2+1 (post et story côte à côte, bannière pleine largeur en
+   dessous) plutôt qu'empilée sur 3 lignes — permet d'agrandir chaque visuel
+   sans recadrage tout en gardant une hauteur de carte comparable aux trois
+   autres projets de la grille (une pile de 3 images aurait rendu cette
+   carte nettement plus haute que ses voisines). */
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack {
+  align-items: flex-start;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack > div:nth-child(1),
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack > div:nth-child(2) {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack > div:nth-child(3) {
+  flex: 1 1 100%;
+  text-align: center;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack button {
+  height: auto;
+  max-height: 420px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-emlv-stack img {
+  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-height: 420px;
+  max-width: 100%;
+}
+
+/* Grille des réalisations 2026 : grille 2 × 2 symétrique, hauteur commune
+   par rangée (comportement par défaut de .ranch-projects-grid, hérité de
+   The Ranch) — les deux cartes d'une même rangée partagent la hauteur de la
+   plus grande, et .ranch-work (Livrable / Outils / Compétences) reste ancré
+   en bas de chaque carte via la règle existante plus bas dans ce fichier. */
+
+/* Notes discrètes (mentions légales/académiques, PSD sur demande) : texte
+   secondaire, casse normale, plus petit que le corps de texte — à la
+   différence de .ranch-pair-caption (légendes courtes en capitales), pensée
+   pour des phrases complètes. Gris plus clair que --muted (#9a9aa6, trop
+   peu contrasté en petite taille) et sans italique, pour rester lisible
+   tout en restant visuellement secondaire face au texte principal blanc. */
+.photoshop-detail .photoshop-note {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #c9c9d4;
+}
+
+/* Boutons de téléchargement PSD : présentation compacte (intitulé commun +
+   rangée de petits boutons), à la place d'un bouton pleine largeur par
+   fichier qui prenait beaucoup de hauteur quand plusieurs PSD sont
+   disponibles pour un même projet. */
+.photoshop-detail .photoshop-psd-label {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.photoshop-detail .ranch-doc-actions {
+  gap: 8px;
+}
+
+.photoshop-detail .ranch-doc-actions .photoshop-psd-btn {
+  padding: 9px 18px;
+  font-size: 0.88rem;
+}
+
+/* Lisibilité : corps de texte et listes légèrement agrandis sur cette page
+   uniquement (les autres pages réutilisant .ranch-project-card ne sont pas
+   concernées). */
+.photoshop-detail .ranch-project-card > p {
+  font-size: 1.16rem;
+  line-height: 1.82;
+  margin-bottom: 22px;
+}
+
+.photoshop-detail .ranch-project-card h3 {
+  margin-bottom: 14px;
+}
+
+.photoshop-detail .ranch-project-card .ranch-list {
+  font-size: 1.03rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.photoshop-detail .ranch-project-card .ranch-list li + li {
+  margin-top: 8px;
+}
+
+/* Mosaïque hero de cette page : grille 2 × 2 équilibrée (au lieu d'une
+   grande case + 3 petites) pour donner un poids visuel égal aux quatre
+   nouveaux projets, sans recadrage excessif. */
+.photoshop-detail .club-hero-mosaic {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  /* Plus haute que la mosaïque Club Entrepreneurs (520px) : avec seulement
+     2 lignes (au lieu de 3), des cases aussi courtes montraient une bande
+     trop étroite de chaque visuel (titre ou visage coupé) ; cette hauteur
+     laisse une fenêtre de recadrage nettement plus généreuse. */
+  height: 680px;
+}
+
+.photoshop-detail .club-hero-mosaic .mosaic-main {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.photoshop-detail .club-hero-mosaic .mosaic-tile img {
+  object-position: top;
+}
+
+/* Réglage individuel par création : un cadrage "top" générique coupait le
+   visage de Jung Kook (couverture très haute, le visage se trouve plus bas
+   que le bandeau de titre) et laissait trop de fond neutre sur l'affiche
+   Arcane. Ajustements au cas par cas pour garder les éléments importants
+   (visages, titres) visibles dans la case de la mosaïque. */
+.photoshop-detail .club-hero-mosaic .mosaic-magazine img {
+  object-position: center 10%;
+}
+
+.photoshop-detail .club-hero-mosaic .mosaic-arcane img {
+  object-position: center 6%;
+}
+
+.photoshop-detail .club-hero-mosaic .mosaic-emlv img {
+  object-position: center 4%;
+}
+
+/* E-mail Nike : le haut de la maquette (barre de prévisualisation + menu de
+   navigation du client e-mail) occupe trop de place dans un recadrage "top" ;
+   décalé vers le bas pour privilégier le titre "BLACK FRIDAY" et les
+   produits. */
+.photoshop-detail .club-hero-mosaic .mosaic-email img {
+  object-position: center 16%;
+}
+
+/* Retouche photo beauté : avant/après agrandis et affichés en entier (pas
+   de recadrage cover comme le reste de cette page), chacun dans un cadre de
+   même hauteur pour une comparaison directe. */
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-compare-frame > div {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-compare-frame button {
+  height: auto;
+  max-height: 460px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.photoshop-detail .ranch-pair.ranch-frames.photoshop-compare-frame img {
+  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-height: 460px;
+  max-width: 100%;
+}
+
+/* Valeurs des compétences mobilisées : casse normale plutôt que majuscules
+   (uniquement sur cette page) pour une lecture plus naturelle — les
+   intitulés de catégorie (LIVRABLE, OUTILS UTILISÉS...) gardent leur style
+   existant via .ranch-work-title, inchangé. */
+.photoshop-detail .ranch-tags {
+  text-transform: none;
+}
+
+/* Palette de couleurs (Magazine Jung Kook) : pastilles carrées + code HEX,
+   réutilise les tons neutres existants (bordure --line, texte --muted). */
+.photoshop-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+
+.photoshop-palette-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.photoshop-palette-swatch .swatch-color {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+.photoshop-palette-swatch .swatch-hex {
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  color: #c9c9d4;
+}
+
+/* Comparateur interactif avant/après (Retouche photo beauté) : curseur
+   glissant à la souris, au doigt (pointer events couvrent les deux) et au
+   clavier (flèches gauche/droite). Les deux images ont la même hauteur
+   source (1400px) et un cadrage du visage quasi identique : affichées en
+   object-fit:cover centré, sans déformation. */
+.photoshop-compare-slider {
+  margin: 4px 0 20px;
+}
+
+.pcs-stage {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 934 / 1400;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.pcs-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pcs-before-clip {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.pcs-before-clip .pcs-img {
+  width: 420px;
+  max-width: none;
+}
+
+.pcs-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ffffff;
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.pcs-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: ew-resize;
+  box-shadow: var(--shadow);
+}
+
+.pcs-handle:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.pcs-tag {
+  position: absolute;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.pcs-tag--before {
+  left: 10px;
+}
+
+.pcs-tag--after {
+  right: 10px;
+}
+
+.photoshop-compare-hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: #c9c9d4;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .photoshop-detail .club-hero-mosaic {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    height: 460px;
+  }
+
+  .photoshop-detail .club-hero-mosaic .mosaic-main {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Séparation visuelle entre les réalisations 2026 et les premières
+   réalisations 2024 : reprend le style de .ranch-section-title, avec un
+   filet au-dessus pour marquer la rupture entre les deux périodes. */
+.photoshop-era-title {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
 /* Workflow Route-to-Consumer : étapes reliées par des flèches */
 .rtc-flow {
   display: flex;
