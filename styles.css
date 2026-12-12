@@ -989,20 +989,39 @@ button:focus-visible {
   filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.55));
 }
 
+/* Flexbox plutôt que Grid : permet à align-items: stretch d'harmoniser la
+   hauteur des cartes ligne par ligne (pas sur l'ensemble de la grille), et à
+   justify-content: center de centrer automatiquement une dernière ligne
+   incomplète (1 ou 2 cartes) sans jamais les étirer ni coder en dur le
+   nombre total de projets. */
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
-  /* 1fr : toutes les lignes prennent la hauteur de la carte la plus haute,
-     donc toutes les cartes de la grille ont la même hauteur. */
-  grid-auto-rows: 1fr;
 }
 
-/* Badges de compétences toujours alignés en bas de carte, même si la
-   description est plus courte que celle des cartes voisines. */
+.project-grid > a {
+  flex: 0 0 calc((100% - 40px) / 3);
+}
+
+/* Tablette (1024px et 768px inclus) : 2 cartes par ligne. Breakpoint dédié
+   plutôt que le @media max-width: 900px partagé par d'autres composants,
+   pour ne pas changer leur comportement. */
+@media (max-width: 1100px) {
+  .project-grid > a {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+/* Badges plaqués en bas de chaque carte. Sûr maintenant que l'égalisation de
+   hauteur se fait par ligne de grille (flexbox) et non plus sur l'ensemble de
+   la grille : les cartes d'une même rangée ont la même hauteur, donc ce
+   margin-top: auto aligne les badges au même niveau vertical entre elles,
+   sans recréer le grand espace vide de l'ancien grid-auto-rows: 1fr global. */
 .project-grid .info-card .skill-tags.skills-plain {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 20px;
 }
 
 .tag {
@@ -3281,10 +3300,6 @@ a.ranch-pair-caption:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .skills-showcase {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -3375,9 +3390,12 @@ a.ranch-pair-caption:hover {
 }
 
 @media (max-width: 620px) {
-  .cards-grid,
-  .project-grid {
+  .cards-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-grid > a {
+    flex-basis: 100%;
   }
 
   .academic-timeline::before {
@@ -4238,7 +4256,6 @@ a.ranch-pair-caption:hover {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  height: 100%;
 }
 
 .info-card .tag {
@@ -4258,6 +4275,43 @@ a.ranch-pair-caption:hover {
 
 .info-card .skill-tags.skills-plain {
   margin: 8px 0 0;
+}
+
+/* Badges de compétences des cartes Projets organisés par paires centrées
+   (2 par ligne, le dernier seul se retrouve centré naturellement car sa
+   ligne ne contient qu'un badge) plutôt qu'en flux libre aligné à gauche.
+   min-height réserve la place de 2 lignes de badges (mesuré : 31.6px par
+   ligne + 8px de gap) même si une carte future n'a qu'une seule ligne, pour
+   que la première ligne reste toujours au même niveau entre les cartes
+   d'une rangée. */
+.project-grid .info-card .skill-tags.skills-plain {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 72px;
+}
+
+/* Texte centré si jamais un badge passe sur deux lignes (cas mobile, une
+   seule carte par ligne : l'alignement entre cartes voisines ne s'applique
+   plus, un retour à la ligne y est donc acceptable). À partir de 621px
+   (2 ou 3 cartes par ligne), white-space: nowrap empêche un simple
+   arrondi sous-pixel de déclencher un retour à la ligne indésirable qui
+   désalignerait les badges entre les cartes d'une même rangée. */
+.project-grid .info-card .tag-row span {
+  text-align: center;
+}
+
+@media (min-width: 621px) {
+  .project-grid .info-card .tag-row span {
+    white-space: nowrap;
+  }
+}
+
+.project-grid .info-card .tag-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
 /* Cartes de l'accueil (projets, expériences et compétences) : textes
